@@ -1,6 +1,6 @@
 {
   "name": "agent-flight-recorder",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Black-box flight recorder and time-scrubbing telemetry forensics hub for AI agents with SHA-256 hash-chained SQLite storage and stdio MCP server.",
   "scripts": {
     "start": "python3 server.py --port 8104",

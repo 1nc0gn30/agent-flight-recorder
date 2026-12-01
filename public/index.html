@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Flight Recorder v2.7.0 • Black Box Time-Scrubbing Telemetry Forensics Hub</title>
+  <title>Agent Flight Recorder v2.8.0 • Black Box Time-Scrubbing Telemetry Forensics Hub</title>
   <meta name="description" content="Zero-dependency Python 3.10+ Black Box Flight Recorder & Time-Scrubbing Telemetry Forensics Hub for AI agents. SHA-256 hash-chained SQLite storage, live SSE cockpit, stdio MCP server, and offline HTML/JSON/CSV/Markdown exports.">
   <link rel="canonical" href="https://flight.nullai.tech/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/assets/icon.png">
 
   <!-- Social & OpenGraph Meta -->
-  <meta property="og:title" content="Agent Flight Recorder v2.7.0 • Black Box Time-Scrubbing Telemetry Forensics Hub">
+  <meta property="og:title" content="Agent Flight Recorder v2.8.0 • Black Box Time-Scrubbing Telemetry Forensics Hub">
   <meta property="og:description" content="Local Python black box flight recorder for AI agents on 127.0.0.1:8104. Replay execution millisecond-by-millisecond with SHA-256 hash-chain verification, live SSE, and offline bundles.">
   <meta property="og:url" content="https://flight.nullai.tech/">
   <meta property="og:type" content="website">
@@ -49,7 +49,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://flight.nullai.tech/#app",
         "name": "Agent Flight Recorder",
-        "softwareVersion": "2.7.0",
+        "softwareVersion": "2.8.0",
         "url": "https://flight.nullai.tech/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows (Python 3.10+)",
@@ -939,7 +939,7 @@
           <img src="/assets/icon.png" alt="Agent Flight Recorder Oscilloscope Emblem" width="36" height="36" style="border-radius: 8px; border: 1px solid var(--gold); object-fit: cover;">
           <div>
             <div class="brand-title">AGENT FLIGHT RECORDER</div>
-            <div class="brand-sub">v2.7.0 • Black Box Telemetry (:8104)</div>
+            <div class="brand-sub">v2.8.0 • Black Box Telemetry (:8104)</div>
           </div>
         </a>
 
@@ -993,6 +993,7 @@
           <select id="sessionSelect" class="session-select" aria-label="Select Flight Session">
             <option value="">Loading sessions...</option>
           </select>
+          <button type="button" class="btn btn-outline" id="btnCopySessionLink" aria-label="Copy link to current session" style="white-space:nowrap">⧉ Copy Session Link</button>
           <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">
             Dur: <strong id="activeSessionDur" style="color: var(--telemetry-blue);">0.00s</strong> •
             Events: <strong id="activeSessionEvents" style="color: var(--gold);">0</strong>
@@ -1188,6 +1189,7 @@
     </div>
   </footer>
 
+  <script src="/session_share.js"></script>
   <script src="/flight_deck.js"></script>
   <script src="/sovereign_tutorial.js"></script>
   <script>

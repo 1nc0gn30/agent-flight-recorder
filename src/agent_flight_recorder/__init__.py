@@ -3,4 +3,4 @@ agent-flight-recorder: Autonomous Black Box Flight Recorder & Time-Scrubbing Tel
 Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
 """
 
-__version__ = "2.7.0"
+__version__ = "2.8.0"

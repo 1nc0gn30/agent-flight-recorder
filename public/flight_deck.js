@@ -206,7 +206,12 @@
     populateSessionSelect();
     if (autoSelectFirst) {
       if (state.sessions.length > 0) {
-        await selectSession(state.sessions[0].session_id);
+        var deep = deepLinkedSessionId();
+        var match = deep && state.sessions.find((s) => s.session_id === deep);
+        var first = match ? match.session_id : state.sessions[0].session_id;
+        var selEl = document.getElementById('sessionSelect');
+        if (selEl) selEl.value = first;
+        await selectSession(first);
       } else {
         state.currentSessionId = null;
         state.timelineEvents = [];
@@ -246,9 +251,25 @@
     }
   }
 
+  function syncSessionUrl(sid) {
+    try {
+      if (typeof SessionShare === 'undefined') return;
+      var q = SessionShare.buildSessionQuery(window.location.search, sid);
+      window.history.replaceState(null, '', window.location.pathname + q + window.location.hash);
+    } catch (e) {}
+  }
+
+  function deepLinkedSessionId() {
+    try {
+      if (typeof SessionShare === 'undefined') return null;
+      return SessionShare.parseSessionQuery(window.location.search);
+    } catch (e) { return null; }
+  }
+
   async function selectSession(sid) {
     if (!sid) return;
     state.currentSessionId = sid;
+    syncSessionUrl(sid);
     stopPlayback();
 
     const session = state.sessions.find((s) => s.session_id === sid) || null;
@@ -838,6 +859,23 @@ document.getElementById('bundleOut').textContent = JSON.stringify(BUNDLE, null, 
     if (select) {
       select.addEventListener('change', () => {
         if (select.value) selectSession(select.value);
+      });
+    }
+    const btnCopySession = document.getElementById('btnCopySessionLink');
+    if (btnCopySession) {
+      btnCopySession.addEventListener('click', () => {
+        try {
+          var q = (typeof SessionShare !== 'undefined')
+            ? SessionShare.buildSessionQuery(window.location.search, state.currentSessionId)
+            : '';
+          var url = window.location.origin + window.location.pathname + q;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+              btnCopySession.textContent = 'Copied';
+              setTimeout(() => { btnCopySession.textContent = '⧉ Copy Session Link'; }, 1500);
+            }).catch(() => {});
+          }
+        } catch (e) {}
       });
     }
 
