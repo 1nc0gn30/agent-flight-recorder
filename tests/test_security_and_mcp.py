@@ -13,6 +13,7 @@ import time
 
 import pytest
 
+from agent_flight_recorder import __version__ as PKG_VERSION
 from agent_flight_recorder.storage import FlightStorage
 from agent_flight_recorder.server import FlightDeckServer, MAX_BODY_BYTES
 from agent_flight_recorder.mcp_server import FlightRecorderMCPServer
@@ -283,7 +284,7 @@ class TestStdioMCPServer:
 
             responses = [json.loads(line) for line in stdout_buf.getvalue().strip().splitlines()]
             assert len(responses) == 6
-            assert responses[0]["result"]["serverInfo"]["version"] == "2.6.0"
+            assert responses[0]["result"]["serverInfo"]["version"] == PKG_VERSION
 
             tool_names = {t["name"] for t in responses[1]["result"]["tools"]}
             assert tool_names == {
