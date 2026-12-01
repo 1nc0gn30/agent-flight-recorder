@@ -11,6 +11,7 @@ import urllib.request
 import urllib.error
 import pytest
 
+from agent_flight_recorder import __version__ as PKG_VERSION
 from agent_flight_recorder.storage import FlightStorage
 from agent_flight_recorder.ingestion import IngestionEngine
 from agent_flight_recorder.recorder import SessionRecorder
@@ -159,7 +160,7 @@ class TestFlightDeckServerIntegration:
             data = json.loads(resp.read().decode("utf-8"))
             assert data["status"] == "online"
             assert data["port"] == self.port
-            assert data["version"] == "2.6.0"
+            assert data["version"] == PKG_VERSION
 
     def test_sessions_and_timeline(self):
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/api/sessions") as resp:

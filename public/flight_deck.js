@@ -1,5 +1,5 @@
 /**
- * flight_deck.js - Interactive Time-Scrubbing Telemetry Forensics Hub (v2.6.0)
+ * flight_deck.js - Interactive Time-Scrubbing Telemetry Forensics Hub (v2.7.0)
  * Live SSE + SHA-256 Hash-Chain Verification + Raw Event Inspector + Multi-Format Export.
  * Zero external npm dependencies.
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
@@ -10,7 +10,7 @@
 
   const state = {
     daemonOnline: false,
-    daemonVersion: '2.6.0',
+    daemonVersion: '2.7.0',
     currentSessionId: null,
     sessions: [],
     timelineEvents: [],
@@ -112,7 +112,7 @@
     pill.classList.remove('live', 'offline');
     if (online) {
       pill.classList.add('live');
-      txt.textContent = `LIVE :${port} (v${version || '2.6.0'})`;
+      txt.textContent = `LIVE :${port} (v${version || '2.7.0'})`;
     } else {
       pill.classList.add('offline');
       txt.textContent = 'Offline Preview';
@@ -125,7 +125,7 @@
       if (resp.ok) {
         const data = await resp.json();
         if (data && data.service === 'agent-flight-recorder') {
-          state.daemonVersion = data.version || '2.6.0';
+          state.daemonVersion = data.version || '2.7.0';
           setDaemonStatus(true, data.port || window.location.port || 8104, state.daemonVersion);
           return true;
         }
@@ -293,6 +293,37 @@
     if (elCmd) elCmd.textContent = (session && session.command) ? session.command : (session ? session.title : 'No active session');
     if (elDur) elDur.textContent = ((session && Number(session.duration_seconds)) || 0).toFixed(2) + 's';
     if (elEvents) elEvents.textContent = String(state.timelineEvents.length);
+    renderSessionDigest();
+  }
+
+  function computeSessionDigest(events) {
+    const list = Array.isArray(events) ? events : [];
+    const byType = {}, bySev = {};
+    let tokens = 0;
+    for (const e of list) {
+      if (!e || typeof e !== 'object') continue;
+      const t = String(e.event_type || 'unknown');
+      byType[t] = (byType[t] || 0) + 1;
+      const s = String(e.severity || 'INFO').toUpperCase();
+      bySev[s] = (bySev[s] || 0) + 1;
+      const p = (e.payload && typeof e.payload === 'object') ? e.payload : {};
+      const n = parseInt(p.tokens_saved, 10);
+      if (Number.isFinite(n) && n > 0) tokens += n;
+    }
+    return { count: list.filter((e) => e && typeof e === 'object').length, byType, bySev, tokens };
+  }
+
+  function renderSessionDigest() {
+    const el = document.getElementById('sessionDigest');
+    if (!el) return;
+    const d = computeSessionDigest(state.timelineEvents);
+    if (!d.count) { el.textContent = ''; return; }
+    const top = (m, n) => Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n)
+      .map(([k, v]) => `${escapeHtml(k)} ${v}`).join(' · ');
+    el.innerHTML = `<span>DIGEST ▸ ${d.count} ev</span>`
+      + `<span style="color: var(--gold);">${top(d.byType, 3)}</span>`
+      + `<span>${top(d.bySev, 3)}</span>`
+      + `<span style="color: var(--telemetry-blue);">saved ${d.tokens.toLocaleString()} tok</span>`;
   }
 
   // --- Real SHA-256 Hash Chain Verification ---
@@ -710,7 +741,7 @@
 
     if (fmt === 'json') {
       const payload = {
-        schema: 'agent-flight-recorder/v2.6.0',
+        schema: 'agent-flight-recorder/v2.7.0',
         exported_at_utc: new Date().toISOString(),
         session: activeSession,
         hash_chain: state.chainStatus || { valid: false, head_hash: 'offline-preview' },
@@ -745,7 +776,7 @@
         '',
         `- **Title:** ${activeSession.title || 'Session'}`,
         `- **Events:** ${state.timelineEvents.length}`,
-        `- **Generator:** agent-flight-recorder v2.6.0 (Engineered by Neal Frazier Tech @1nc0gn30 • NullAI Platform)`,
+        `- **Generator:** agent-flight-recorder v2.7.0 (Engineered by Neal Frazier Tech @1nc0gn30 • NullAI Platform)`,
         '',
         '| Seq | Offset (ms) | Type | Severity | Payload |',
         '| :-: | --: | :--- | :---: | :--- |',
@@ -766,7 +797,7 @@
       events: state.timelineEvents,
       hash_chain: state.chainStatus || { valid: false, head_hash: 'offline-preview' },
       exported_at: new Date().toISOString(),
-      generator: 'Agent Flight Recorder v2.6.0',
+      generator: 'Agent Flight Recorder v2.7.0',
     });
     const htmlContent = `<!DOCTYPE html>
 <html lang="en">
@@ -782,7 +813,7 @@ pre { background: #05060A; border: 1px solid #272733; padding: 1rem; border-radi
 </style>
 </head>
 <body>
-<h1>AGENT FLIGHT RECORDER v2.6.0 • OFFLINE INCIDENT BUNDLE</h1>
+<h1>AGENT FLIGHT RECORDER v2.7.0 • OFFLINE INCIDENT BUNDLE</h1>
 <div class="meta-box">
   <div><strong>Session ID:</strong> ${safeSid}</div>
   <div><strong>Command:</strong> ${safeCmd}</div>

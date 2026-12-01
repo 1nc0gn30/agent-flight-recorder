@@ -37,13 +37,49 @@ def neutralize_csv_cell(value: Any) -> str:
     return text
 
 
+def session_digest(timeline_events: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Aggregate a session timeline into a compact digest.
+
+    Pure function over event dicts (``event_type``, ``severity``,
+    ``offset_ms``, ``payload.tokens_saved``). Missing or malformed
+    fields degrade to neutral defaults instead of raising.
+    """
+    events = [e for e in (timeline_events or []) if isinstance(e, dict)]
+    by_type: Dict[str, int] = {}
+    by_severity: Dict[str, int] = {}
+    tokens_saved = 0
+    offsets = []
+    for e in events:
+        et = str(e.get("event_type") or "unknown")
+        by_type[et] = by_type.get(et, 0) + 1
+        sev = str(e.get("severity") or "INFO").upper()
+        by_severity[sev] = by_severity.get(sev, 0) + 1
+        payload = e.get("payload") if isinstance(e.get("payload"), dict) else {}
+        try:
+            tokens_saved += max(0, int(payload.get("tokens_saved") or 0))
+        except (TypeError, ValueError):
+            pass
+        try:
+            offsets.append(float(e.get("offset_ms") or 0))
+        except (TypeError, ValueError):
+            pass
+    span = (max(offsets) - min(offsets)) if offsets else 0.0
+    return {
+        "event_count": len(events),
+        "by_type": dict(sorted(by_type.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "by_severity": dict(sorted(by_severity.items(), key=lambda kv: (-kv[1], kv[0]))),
+        "tokens_saved_total": tokens_saved,
+        "span_ms": span,
+    }
+
+
 def generate_json_export(
     session_data: Dict[str, Any],
     timeline_events: List[Dict[str, Any]],
     verification: Optional[Dict[str, Any]] = None,
 ) -> str:
     payload = {
-        "schema": "agent-flight-recorder/v2.6.0",
+        "schema": "agent-flight-recorder/v2.7.0",
         "exported_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "session": session_data,
         "hash_chain": verification

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Flight Recorder v2.6.0 • Black Box Time-Scrubbing Telemetry Forensics Hub</title>
+  <title>Agent Flight Recorder v2.7.0 • Black Box Time-Scrubbing Telemetry Forensics Hub</title>
   <meta name="description" content="Zero-dependency Python 3.10+ Black Box Flight Recorder & Time-Scrubbing Telemetry Forensics Hub for AI agents. SHA-256 hash-chained SQLite storage, live SSE cockpit, stdio MCP server, and offline HTML/JSON/CSV/Markdown exports.">
   <link rel="canonical" href="https://flight.nullai.tech/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="/assets/icon.png">
 
   <!-- Social & OpenGraph Meta -->
-  <meta property="og:title" content="Agent Flight Recorder v2.6.0 • Black Box Time-Scrubbing Telemetry Forensics Hub">
+  <meta property="og:title" content="Agent Flight Recorder v2.7.0 • Black Box Time-Scrubbing Telemetry Forensics Hub">
   <meta property="og:description" content="Local Python black box flight recorder for AI agents on 127.0.0.1:8104. Replay execution millisecond-by-millisecond with SHA-256 hash-chain verification, live SSE, and offline bundles.">
   <meta property="og:url" content="https://flight.nullai.tech/">
   <meta property="og:type" content="website">
@@ -49,7 +49,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://flight.nullai.tech/#app",
         "name": "Agent Flight Recorder",
-        "softwareVersion": "2.6.0",
+        "softwareVersion": "2.7.0",
         "url": "https://flight.nullai.tech/",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows (Python 3.10+)",
@@ -939,7 +939,7 @@
           <img src="/assets/icon.png" alt="Agent Flight Recorder Oscilloscope Emblem" width="36" height="36" style="border-radius: 8px; border: 1px solid var(--gold); object-fit: cover;">
           <div>
             <div class="brand-title">AGENT FLIGHT RECORDER</div>
-            <div class="brand-sub">v2.6.0 • Black Box Telemetry (:8104)</div>
+            <div class="brand-sub">v2.7.0 • Black Box Telemetry (:8104)</div>
           </div>
         </a>
 
@@ -1001,6 +1001,7 @@
             SHA-256: Pending
           </span>
         </div>
+        <div id="sessionDigest" role="status" aria-live="polite" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);"></div>
 
         <div class="export-btn-row">
           <button type="button" class="btn btn-outline" id="btnVerifyChain" aria-label="Verify SHA-256 Hash Chain">Verify Chain</button>

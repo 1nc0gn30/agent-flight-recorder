@@ -1,4 +1,4 @@
-# Agent Flight Recorder (`v2.6.0`)
+# Agent Flight Recorder (`v2.7.0`)
 
 ![Agent Flight Recorder Hero Banner](assets/hero-banner.svg)
 
@@ -94,7 +94,7 @@ All API endpoints enforce strict loopback `Host` header validation (defeating DN
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/` | Dual-theme time-scrubbing flight deck (`public/index.html`) |
-| `GET` | `/health`, `/api/health` | Service health (`status`, actual bound `port`, `version: "2.6.0"`) |
+| `GET` | `/health`, `/api/health` | Service health (`status`, actual bound `port`, `version: "2.7.0"`) |
 | `GET` | `/api/stats` | Session count, event count, total recorded duration, and DB size |
 | `GET` | `/api/sessions?limit=50` | Recent recorded sessions (`limit` 1..500) |
 | `GET` | `/api/events?session_id=&event_type=&q=&limit=100` | Filtered raw timeline events |
